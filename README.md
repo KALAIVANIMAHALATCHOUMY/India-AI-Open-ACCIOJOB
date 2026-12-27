@@ -51,4 +51,6 @@ This deployment is a single-instance service. SQLite is not configured for horiz
 
 ## Vercel demo deployment
 
+Live demo: <https://twiggy-genie-acciojob.vercel.app> (public production deployment; deterministic fallback is active because no model key is configured).
+
 Vercel detects the root `main.py` FastAPI app. The Vercel runtime uses `/tmp/twiggy.sqlite3` when `TWIGGY_DB` is not configured, so user accounts, carts, and orders are temporary and can disappear between function instances or restarts. Set `TWIGGY_SECRET` (at least 32 random characters), `MCP_ALLOWED_HOSTS` to the deployment hostname, `MCP_ALLOWED_ORIGINS` to the HTTPS origin, and `ENABLE_EVAL_TOKEN=true` only if the hosted evaluator needs the token endpoint. Set `OPENAI_API_KEY` to enable model-backed chat. A durable deployment needs an external database adapter; the local SQLite adapter is not shared between Vercel instances.
